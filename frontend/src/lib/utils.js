@@ -70,6 +70,11 @@ const ERROR_MESSAGES = {
   request_id_conflict: 'This submission ID was already used with different data. Start a new attempt to submit changes.',
   invalid_assessment_answer: 'One or more assessment answers reference an invalid option or question.',
   interview_not_found: 'No mock interview has been logged for this associate yet.',
+  interview_chat_not_found: 'This interview session is unavailable or has expired.',
+  interview_storage_unavailable: 'Interview storage is unavailable. Make sure Redis is running, then try again.',
+  interview_turn_conflict: 'This interview has a newer turn or is busy. Refresh to resume the latest turn.',
+  interview_start_limited: 'Wait a few seconds before starting another interview.',
+  interview_incomplete: 'Finish all five answers before saving a trainer review.',
   database_busy: 'The database is momentarily busy. Please try again in a second.',
   database_error: 'A database error occurred on the backend server.',
 };

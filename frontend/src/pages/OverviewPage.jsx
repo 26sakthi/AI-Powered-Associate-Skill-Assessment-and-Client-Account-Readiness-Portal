@@ -66,13 +66,13 @@ export function OverviewPage({
     },
     {
       num: '04',
-      title: 'Trainer mock interview (40%)',
+      title: 'AI mock interview and trainer review (40%)',
       detail: readiness?.mock_interview_id
         ? `Log #${readiness.mock_interview_id} · Score ${formatScore(readiness.trainer_score)}`
         : 'Not recorded yet',
       status: readiness?.mock_interview_id ? 'ready' : 'neutral',
       statusLabel: readiness?.mock_interview_id ? formatScore(readiness.trainer_score) : 'Pending',
-      action: readiness?.mock_interview_id ? 'View' : 'Log',
+      action: readiness?.mock_interview_id ? 'View' : 'Start',
       route: 'interview',
     },
     {

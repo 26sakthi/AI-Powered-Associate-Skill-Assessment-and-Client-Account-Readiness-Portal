@@ -10,13 +10,17 @@ from fastapi import FastAPI, HTTPException, Query, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from groq import Groq
+from pydantic import UUID4
+from redis import Redis
 
 import database
 import scoring
+from interview_chat import chat_store, load_chat, update_chat
 from revision import revision_tips
 from schemas import (
     Account, AccountInput, Assessment, AssessmentInput, Associate, AssociateInput,
-    Gap, Id, Interview, InterviewInput, Question, Readiness, RevisionTips, skill_key,
+    ChatAnswer, ChatReview, Gap, Id, Interview, InterviewChat, InterviewInput,
+    Question, Readiness, RevisionTips, skill_key,
 )
 
 log = logging.getLogger(__name__)
@@ -33,11 +37,17 @@ async def lifespan(app):
     key = os.getenv("GROQ_API_KEY", "").strip()
     app.state.groq = Groq(api_key=key, timeout=3, max_retries=0) if key else None
     app.state.groq_model = os.getenv("GROQ_MODEL") or "openai/gpt-oss-20b"
+    redis_url = os.getenv("REDIS_URL")
+    app.state.redis = Redis.from_url(
+        redis_url, socket_connect_timeout=2, socket_timeout=2, max_connections=32
+    ) if redis_url else None
     try:
         yield
     finally:
         if app.state.groq:
             app.state.groq.close()
+        if app.state.redis is not None:
+            app.state.redis.close()
 
 
 app = FastAPI(title="Prep & Deploy Portal", lifespan=lifespan)
@@ -238,3 +248,52 @@ def readiness(associate_id: Id, account_id: Id, request: Request):
 def get_revision_tips(associate_id: Id, account_id: Id, request: Request):
     report = readiness(associate_id, account_id, request)
     return revision_tips(request.app.state.groq, request.app.state.groq_model, report["recommended_resources"])
+
+
+CHAT_PATH = "/mock-interview/{associate_id}/{account_id}/chat/{session_id}"
+
+
+def chat_key(associate_id, account_id, session_id):
+    return f"portal:interview:{associate_id}:{account_id}:{session_id}"
+
+
+@app.post(CHAT_PATH, response_model=InterviewChat)
+def start_interview_chat(associate_id: Id, account_id: Id, session_id: UUID4, request: Request):
+    with chat_store(request.app.state.redis) as redis:
+        report = readiness(associate_id, account_id, request)
+        skills = [*report["weak_topics"], *report["matched_skills"]]
+        return update_chat(
+            redis, chat_key(associate_id, account_id, session_id),
+            request.app.state.groq, request.app.state.groq_model, skills=skills,
+        )
+
+
+@app.get(CHAT_PATH, response_model=InterviewChat)
+def get_interview_chat(associate_id: Id, account_id: Id, session_id: UUID4, request: Request):
+    with chat_store(request.app.state.redis) as redis:
+        return load_chat(redis.get(chat_key(associate_id, account_id, session_id)))
+
+
+@app.post(CHAT_PATH + "/answer", response_model=InterviewChat)
+def answer_interview_chat(associate_id: Id, account_id: Id, session_id: UUID4, body: ChatAnswer, request: Request):
+    with chat_store(request.app.state.redis) as redis:
+        return update_chat(
+            redis, chat_key(associate_id, account_id, session_id),
+            request.app.state.groq, request.app.state.groq_model, answer=body,
+        )
+
+
+@app.post(CHAT_PATH + "/review", response_model=Interview, status_code=201)
+def review_interview_chat(
+    associate_id: Id, account_id: Id, session_id: UUID4, body: ChatReview, request: Request, response: Response,
+):
+    with chat_store(request.app.state.redis) as redis:
+        chat = load_chat(redis.get(chat_key(associate_id, account_id, session_id)))
+    if not chat["complete"]:
+        raise HTTPException(409, {"code": "interview_incomplete"})
+    review = InterviewInput(
+        request_id=session_id, associate_id=associate_id, account_id=account_id,
+        qa_log=[{"question": turn["question"], "answer": turn["answer"]} for turn in chat["turns"]],
+        **body.model_dump(),
+    )
+    return save_interview(review, request, response)

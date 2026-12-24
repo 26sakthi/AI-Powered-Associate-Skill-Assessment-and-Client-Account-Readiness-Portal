@@ -64,13 +64,13 @@ A 3-day, 5-member team implementation plan and starter repository structured for
 
 ## 6. Quick Start
 
-Start the backend from the repository root:
+Start the frontend, backend, and Redis from the repository root.
 
 ```powershell
-docker compose up --build backend
+docker compose up --build
 ```
 
-Open [FastAPI Swagger UI](http://localhost:8000/docs). The database seeds two example accounts automatically. The React frontend is currently a scaffold.
+Open the [portal](http://localhost:8080) or [FastAPI Swagger UI](http://localhost:8000/docs). The database seeds two example accounts automatically.
 
 To run the backend directly with Python 3.11 or later:
 
@@ -80,7 +80,13 @@ python -m venv .venv
 .\.venv\Scripts\python -m uvicorn --app-dir backend main:app
 ```
 
-Direct launches use environment variables from the shell. Docker Compose loads the root `.env`.
+Direct launches use environment variables from the shell. Set `REDIS_URL` to your Redis instance to enable interview chat. Docker Compose loads the root `.env` and connects the backend to its internal Redis service by default.
+
+### AI mock interview
+
+Select an associate and start the interview. The candidate answers five questions in the chat. Groq selects questions from a vetted bank using the account's skills and the last three answers. If Groq is unavailable, the portal displays a curated practice question. The trainer enters the score and feedback after the final answer.
+
+Redis keeps the active conversation for seven days after its last update. Compose stores Redis data on a persistent volume. A saved trainer review copies the transcript into SQLite for readiness reporting. Groq receives recent answers and the allowed questions. Use synthetic data and keep client information and credentials out of answers. This local prototype needs server-side authentication and trainer authorization before shared use.
 
 ## 7. Backend tests
 

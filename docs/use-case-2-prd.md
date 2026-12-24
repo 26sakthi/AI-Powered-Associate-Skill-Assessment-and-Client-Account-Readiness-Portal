@@ -14,7 +14,7 @@ The source is `Problem_Statement.docx`, sections 2 and 3, Use Case 2. The [repos
 | Associate | Create a profile and select a target account. | The saved profile includes name, current skills, and selected account. Email is a repository addition and remains optional. |
 | Associate | Understand skill gaps and find revision material. | Show matched and missing required skills and group curated notes or links by topic. After an assessment, include topics scoring below 60%. Indicate topics with no curated material. |
 | Associate | Take a sample assessment. | The prototype uses MCQs to cover every required skill. The backend grades answers, records the attempt, and shows the overall score and per-topic results. |
-| Trainer | Conduct and record a mock interview. | The trainer can save question/answer pairs, a score from 0 to 100, and feedback for the associate and account. The saved interview is retrievable. |
+| Associate and trainer | Complete an AI-led mock interview and review it. | The associate answers five questions in chat. Groq selects the next vetted question from the account skills and recent answers. Redis saves the active conversation. The trainer saves a score from 0 to 100 and feedback with the completed transcript. |
 | Associate and trainer | Review readiness and the next steps. | The report shows available scores, weak topics, revision material, and the two source verdicts. Missing assessment or interview evidence is explicitly listed. |
 | Associate | Request optional AI revision guidance. | Groq supplies short study suggestions for weak topics on demand. Curated material and readiness remain available when the key is blank, the provider fails, or no weak topics exist. |
 
