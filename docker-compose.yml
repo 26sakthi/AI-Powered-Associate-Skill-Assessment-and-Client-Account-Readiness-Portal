@@ -1,14 +1,49 @@
 services:
+  database:
+    build:
+      context: .
+      dockerfile: database/Dockerfile
+    container_name: prep-portal-database
+    environment:
+      PORTAL_DATA_DIR: /app/data
+      PORTAL_DB_PATH: /app/data/portal.db
+      PORTAL_SEED_PATH: /app/data/seed.json
+    volumes:
+      - ./data:/app/data
+    networks:
+      - portal-net
+    restart: "no"
+
   backend:
     build: ./backend
     container_name: prep-portal-backend
     ports:
       - "127.0.0.1:8000:8000"
     environment:
+      PORTAL_DATA_DIR: /app/data
+      PORTAL_DB_PATH: /app/data/portal.db
       GROQ_API_KEY: ${GROQ_API_KEY:-}
       GROQ_MODEL: ${GROQ_MODEL:-openai/gpt-oss-20b}
     volumes:
       - ./data:/app/data
+    depends_on:
+      database:
+        condition: service_completed_successfully
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)",
+        ]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+    networks:
+      - portal-net
+    restart: unless-stopped
 
   frontend:
     build: ./frontend
@@ -16,4 +51,12 @@ services:
     ports:
       - "8080:80"
     depends_on:
-      - backend
+      backend:
+        condition: service_healthy
+    networks:
+      - portal-net
+    restart: unless-stopped
+
+networks:
+  portal-net:
+    driver: bridge

@@ -107,6 +107,13 @@ def latest_evidence(db, table, associate_id, account_id):
     ).fetchone()
 
 
+@app.get("/health")
+def health(request: Request):
+    with database.connection(request.app.state.db_path) as db:
+        version = db.execute("PRAGMA user_version").fetchone()[0]
+    return {"status": "ok", "schema_version": version}
+
+
 @app.post("/accounts", response_model=Account, status_code=201)
 def create_account(body: AccountInput, request: Request):
     with database.connection(request.app.state.db_path, write=True) as db:

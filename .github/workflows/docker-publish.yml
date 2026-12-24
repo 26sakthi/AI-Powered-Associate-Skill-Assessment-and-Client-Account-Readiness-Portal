@@ -21,6 +21,14 @@ jobs:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
+      - name: Build and push Database
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ./database/Dockerfile
+          push: true
+          tags: ${{ secrets.DOCKERHUB_USERNAME }}/prep-portal-database:latest
+
       - name: Build and push Backend
         uses: docker/build-push-action@v6
         with:
