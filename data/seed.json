@@ -1,0 +1,58 @@
+{
+  "accounts": [
+    {
+      "account_name": "Java Backend Account",
+      "required_skills": [
+        "Java",
+        "Spring Boot",
+        "REST API",
+        "SQL",
+        "Microservices"
+      ],
+      "pass_mark": 70
+    },
+    {
+      "account_name": "Full-Stack React Account",
+      "required_skills": [
+        "JavaScript",
+        "React",
+        "Node.js",
+        "SQL",
+        "Docker"
+      ],
+      "pass_mark": 70
+    }
+  ],
+  "resources": [
+    {
+      "skill": "Spring Boot",
+      "title": "Spring Boot Quick Guide",
+      "type": "link",
+      "content_or_url": "https://spring.io/guides"
+    },
+    {
+      "skill": "Microservices",
+      "title": "Microservices Basics",
+      "type": "note",
+      "content_or_url": "Review service discovery, API gateways, and independent deployment."
+    },
+    {
+      "skill": "SQL",
+      "title": "SQL Joins & Indexing",
+      "type": "note",
+      "content_or_url": "Practice INNER/LEFT JOIN, GROUP BY, and composite indexes."
+    },
+    {
+      "skill": "React",
+      "title": "React Official Docs",
+      "type": "link",
+      "content_or_url": "https://react.dev/learn"
+    },
+    {
+      "skill": "Docker",
+      "title": "Docker Get Started",
+      "type": "link",
+      "content_or_url": "https://docs.docker.com/get-started/"
+    }
+  ]
+}

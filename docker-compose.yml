@@ -1,0 +1,16 @@
+services:
+  backend:
+    build: ./backend
+    container_name: prep-portal-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+
+  frontend:
+    build: ./frontend
+    container_name: prep-portal-frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
