@@ -4,3 +4,5 @@ __pycache__/
 .env
 dist/
 data/portal.db
+data/portal.db-*
+.venv/

@@ -64,9 +64,36 @@ A 3-day, 5-member team implementation plan and starter repository structured for
 
 ## 6. Quick Start
 
+Start the backend from the repository root:
+
 ```powershell
-# Run locally with Docker Compose
-docker compose up --build
+docker compose up --build backend
 ```
-- Frontend: `http://localhost:8080`
-- Backend API Docs: `http://localhost:8000/docs`
+
+Open [FastAPI Swagger UI](http://localhost:8000/docs). The database seeds two example accounts automatically. The React frontend is currently a scaffold.
+
+To run the backend directly with Python 3.11 or later:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python -m pip install -r backend/requirements.txt
+.\.venv\Scripts\python -m uvicorn --app-dir backend main:app
+```
+
+Direct launches use environment variables from the shell. Docker Compose loads the root `.env`.
+
+## 7. Backend tests
+
+```powershell
+.\.venv\Scripts\python -m pip install httpx==0.28.1
+$env:PYTHONPATH = 'backend'
+.\.venv\Scripts\python -m unittest discover -s tests -v
+```
+
+## Use Case 2 backend planning
+
+- [Product requirements](docs/use-case-2-prd.md)
+- [Backend system design and API contract](docs/use-case-2-system-design.md)
+- [Three-day implementation plan](docs/use-case-2-implementation-plan.md)
+
+For local Groq configuration, copy `.env.example` to `.env` if the file is absent, then set `GROQ_API_KEY` in the root `.env`. Docker Compose passes the key and `GROQ_MODEL` to the backend at runtime. The local `.env` is ignored by Git.

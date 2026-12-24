@@ -53,6 +53,95 @@
       "title": "Docker Get Started",
       "type": "link",
       "content_or_url": "https://docs.docker.com/get-started/"
+    },
+    {
+      "skill": "Java",
+      "title": "Java Collections and Exceptions",
+      "type": "note",
+      "content_or_url": "Practice finding unique values with a Set and handling invalid input with exceptions."
+    },
+    {
+      "skill": "REST API",
+      "title": "HTTP Methods and Status Codes",
+      "type": "note",
+      "content_or_url": "Design a resource API with GET, POST, PUT and DELETE. Choose a status code for creation and missing resources."
+    },
+    {
+      "skill": "JavaScript",
+      "title": "Arrays and Promises",
+      "type": "note",
+      "content_or_url": "Transform data with map and filter, then handle a rejected promise with try/catch."
+    },
+    {
+      "skill": "Node.js",
+      "title": "Node.js Asynchronous I/O",
+      "type": "note",
+      "content_or_url": "Build an HTTP handler that reads a file asynchronously and returns an error if the file is missing."
     }
-  ]
+  ],
+  "questions": {
+    "Java": [
+      ["Which collection interface disallows duplicate elements?", ["List", "Set", "Queue"], 1],
+      ["Which keyword declares interface implementation?", ["extends", "inherits", "implements"], 2],
+      ["Which method normally compares two strings by content?", ["equals", "compareIdentity", "hashCode"], 0],
+      ["Which exception is checked by the Java compiler?", ["NullPointerException", "IOException", "ArithmeticException"], 1],
+      ["Which keyword prevents a method from being overridden?", ["volatile", "public", "final"], 2]
+    ],
+    "Spring Boot": [
+      ["Which annotation marks the main Spring Boot application class?", ["@SpringBootApplication", "@Bean", "@RequestBody"], 0],
+      ["Which annotation maps an HTTP GET request to a handler?", ["@PostMapping", "@RequestParam", "@GetMapping"], 2],
+      ["Which injection style makes required dependencies explicit in a constructor?", ["Field injection", "Constructor injection", "Setter injection"], 1],
+      ["Which property sets the embedded server port?", ["spring.port", "http.server.port", "server.port"], 2],
+      ["Which annotation marks a controller whose methods return response bodies by default?", ["@RestController", "@Service", "@Repository"], 0]
+    ],
+    "REST API": [
+      ["Which HTTP method retrieves a representation without requesting a state change?", ["POST", "PUT", "GET"], 2],
+      ["Which HTTP status means a resource was created?", ["201", "204", "404"], 0],
+      ["Which HTTP status means the requested resource was not found?", ["401", "404", "500"], 1],
+      ["Which method replaces the representation at a known URI and is idempotent by definition?", ["POST", "CONNECT", "PUT"], 2],
+      ["Which response header can identify the URI of a newly created resource?", ["Location", "Accept", "Origin"], 0]
+    ],
+    "SQL": [
+      ["Which join keeps all rows from the left table?", ["INNER JOIN", "LEFT JOIN", "CROSS JOIN"], 1],
+      ["Which clause filters groups after aggregation?", ["HAVING", "WHERE", "ORDER BY"], 0],
+      ["What does COUNT(column) exclude?", ["Duplicate values", "All text values", "NULL values"], 2],
+      ["Which keyword removes duplicate rows from a SELECT result?", ["UNIQUE", "DISTINCT", "GROUP"], 1],
+      ["Which clause defines result row ordering?", ["ORDER BY", "GROUP BY", "HAVING"], 0]
+    ],
+    "Microservices": [
+      ["What lets a service locate another service whose address can change?", ["Request validation", "File compression", "Service discovery"], 2],
+      ["Which component can route external requests to several services?", ["API gateway", "Local cache", "Database index"], 0],
+      ["Which pattern temporarily stops calls to a failing dependency?", ["Service registry", "Circuit breaker", "Database migration"], 1],
+      ["What allows one service to be released without redeploying every service?", ["Shared release lock", "Shared local process", "Independent deployment"], 2],
+      ["What helps correlate logs for one request across multiple services?", ["Trace ID", "Separate log timestamps only", "HTTP content type"], 0]
+    ],
+    "JavaScript": [
+      ["Which declaration creates a block-scoped binding that cannot be reassigned?", ["var", "const", "let"], 1],
+      ["Which array method transforms each entry into a new array of the same length?", ["map", "filter", "some"], 0],
+      ["Which operator checks equality without type coercion?", ["=", "==", "==="], 2],
+      ["What does an async function always return to its caller?", ["A Promise", "An Array", "undefined"], 0],
+      ["Which syntax can handle a rejected promise when awaiting it?", ["while/continue", "try/catch", "switch/case"], 1]
+    ],
+    "React": [
+      ["Which hook stores local state in a function component?", ["useEffect", "useRef", "useState"], 2],
+      ["Which prop gives items stable identity in a rendered list?", ["key", "name", "value"], 0],
+      ["What should a component call to request an update to state from useState?", ["Mutate the existing state object", "Call its state setter", "Assign a new prop"], 1],
+      ["Which hook synchronizes a component with an external system after rendering?", ["useId", "useState", "useEffect"], 2],
+      ["Which hook reads the nearest matching context provider value?", ["useContext", "useLayoutEffect", "useRef"], 0]
+    ],
+    "Node.js": [
+      ["Which built-in module provides asynchronous promise-based file operations?", ["node:path", "node:fs/promises", "node:events"], 1],
+      ["Which built-in module can create an HTTP server?", ["node:http", "node:url", "node:stream"], 0],
+      ["Where are process environment variables exposed?", ["window.env", "global.config", "process.env"], 2],
+      ["Which practice avoids blocking the event loop on file reads in request handlers?", ["Read asynchronously", "Use readFileSync on every request", "Use a busy loop"], 0],
+      ["Which built-in utility joins file path segments using platform conventions?", ["URLSearchParams", "path.join", "JSON.stringify"], 1]
+    ],
+    "Docker": [
+      ["Which file commonly defines how to build an image?", ["package.json", ".env", "Dockerfile"], 2],
+      ["What is a Docker container?", ["An instance created from an image", "A registry credential", "A Dockerfile instruction"], 0],
+      ["What persists application data outside a container's writable layer?", ["An image label", "A mounted volume", "A build argument"], 1],
+      ["Which Compose command builds and starts services?", ["docker compose logs", "docker compose config", "docker compose up --build"], 2],
+      ["Which option publishes a container port to a host port with docker run?", ["-p", "-e", "-v"], 0]
+    ]
+  }
 }
