@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    color: #111110;
+    background-color: #ffffff;
+  }
+
+  body {
+    margin: 0;
+    background-color: #ffffff;
+    color: #111110;
+  }
+
+  input:focus,
+  select:focus,
+  textarea:focus {
+    outline: none;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+input[type='range'].hairline-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 2px;
+  background: #d1d1cb;
+  outline: none;
+}
+
+input[type='range'].hairline-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #111110;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 1px #111110;
+  cursor: pointer;
+}
+
+input[type='range'].hairline-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #111110;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 1px #111110;
+  cursor: pointer;
+}
