@@ -1,7 +1,7 @@
 from typing import Annotated, Literal
 from uuid import UUID
 
-from pydantic import BaseModel, Field, StringConstraints, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints, field_validator
 
 
 def skill_key(label: str) -> str:
@@ -122,6 +122,32 @@ class InterviewInput(Submission):
 class Interview(InterviewInput):
     id: Id
     created_at: str
+
+
+INTERVIEW_ROUNDS = 5
+
+
+class ChatAnswer(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    turn: Annotated[int, Field(strict=True, ge=1, le=INTERVIEW_ROUNDS)]
+    answer: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=1200)]
+
+
+class ChatReview(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    trainer_score: Score
+    feedback: Text
+
+
+class ChatTurn(BaseModel):
+    question: str
+    answer: str | None = None
+    source: Literal["groq", "curated"]
+
+
+class InterviewChat(BaseModel):
+    turns: list[ChatTurn]
+    complete: bool
 
 
 class Readiness(BaseModel):

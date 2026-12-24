@@ -2,6 +2,9 @@ const DEFAULT_API_URL = 'http://localhost:8000';
 
 export const API_BASE_URL = (import.meta.env.VITE_API_URL || DEFAULT_API_URL).replace(/\/+$/, '');
 
+const interviewChatPath = (associateId, accountId, sessionId) =>
+  `/mock-interview/${associateId}/${accountId}/chat/${sessionId}`;
+
 export class ApiError extends Error {
   constructor(message, { status = 0, code = null, uncoveredTopics = null, details = null } = {}) {
     super(message);
@@ -94,7 +97,14 @@ export const api = {
   submitAssessment: (payload) => request('/assessment/submit', { method: 'POST', body: payload }),
 
   getInterview: (associateId, accountId) => request(`/mock-interview/${associateId}/${accountId}`),
-  saveInterview: (payload) => request('/mock-interview', { method: 'POST', body: payload }),
+  startInterviewChat: (associateId, accountId, sessionId) =>
+    request(interviewChatPath(associateId, accountId, sessionId), { method: 'POST' }),
+  getInterviewChat: (associateId, accountId, sessionId) =>
+    request(interviewChatPath(associateId, accountId, sessionId)),
+  answerInterviewChat: (associateId, accountId, sessionId, body) =>
+    request(interviewChatPath(associateId, accountId, sessionId) + '/answer', { method: 'POST', body }),
+  reviewInterviewChat: (associateId, accountId, sessionId, body) =>
+    request(interviewChatPath(associateId, accountId, sessionId) + '/review', { method: 'POST', body }),
 
   getReadiness: (associateId, accountId) => request(`/readiness/${associateId}/${accountId}`),
   getRevisionTips: (associateId, accountId) =>
